@@ -42,18 +42,29 @@ public class ToruszController {
 
     @FXML
     void onClickCountBtn(ActionEvent event) {
-
+        ToruszDto dto = new ToruszDto(radiusField.getText(), distanceField.getText());
+        if (validDto(dto)){
+            Torusz torusz = new Torusz(Double.parseDouble(dto.getRadius()), Double.parseDouble(dto.getDistance()));
+            this.volumeField.setText(String.valueOf(torusz.countVolume()));
+        } else {
+            this.volumeField.setText(null);
+        }
     }
 
     @FXML
     void onClickDeleteBtn(ActionEvent event) {
         this.radiusField.setText("");
         this.distanceField.setText(null);
+        this.volumeField.setText(null);
     }
 
     @FXML
     void onClickExitBtn(ActionEvent event) {
         Platform.exit();
+    }
+
+    boolean validDto(ToruszDto dto){
+        return true;
     }
 
 }
