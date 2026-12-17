@@ -1,3 +1,13 @@
+/*
+* File: ToruszController.java
+* Author: Pál Orsolya
+* Copyright: 2026, Pál Orsolya
+* Group: Szoft II-E
+* Date: 2026-12-13
+* Github: https://github.com/orsolyapal/
+* Licenc: MIT
+*/
+
 package com.example;
 
 import javafx.application.Platform;
@@ -37,6 +47,7 @@ public class ToruszController {
         aboutAlert.setHeaderText("Tórusz térfogat számítás");
         aboutAlert.setTitle("Névjegy"); 
         aboutAlert.setContentText("Pál Orsolya\nSzoft II-E\n2026-12-13");
+        aboutAlert.initOwner(App.currentStage);
         aboutAlert.showAndWait();
     }
 
@@ -44,7 +55,9 @@ public class ToruszController {
     void onClickCountBtn(ActionEvent event) {
         ToruszDto dto = new ToruszDto(radiusField.getText(), distanceField.getText());
         if (validDto(dto)){
-            Torusz torusz = new Torusz(Double.parseDouble(dto.getRadius()), Double.parseDouble(dto.getDistance()));
+            Torusz torusz = new Torusz(
+                Double.parseDouble(dto.getRadius().replace(",",".")), 
+                Double.parseDouble(dto.getDistance().replace(",",".")));
             this.volumeField.setText(String.valueOf(torusz.countVolume()));
         } else {
             this.volumeField.setText(null);
@@ -64,7 +77,38 @@ public class ToruszController {
     }
 
     boolean validDto(ToruszDto dto){
+        Double radius = null;
+        Double distance = null;
+        try{
+            radius = Double.parseDouble(dto.getRadius().replace(",",".")); 
+        } catch(NumberFormatException e){
+            invalidDataAlert("A megadott sugár nem valós szám.");
+            return false;
+        }   
+        try{
+            distance = Double.parseDouble(dto.getDistance().replace(",","."));
+        } catch(NumberFormatException e){
+            invalidDataAlert("A megadott távolság nem valós szám.");
+            return false;
+        }   
+        if (radius<0){
+            invalidDataAlert("A sugár nem lehet negatív szám.");
+            return false;
+        }
+        if (distance<0){
+            invalidDataAlert("A távolság nem lehet negatív szám.");
+            return false;
+        }
         return true;
+    }
+
+    void invalidDataAlert(String message){
+        Alert alert = new Alert(AlertType.WARNING);
+        alert.setHeaderText("Érvénytelen adat");
+        alert.setTitle("Hiba"); 
+        alert.setContentText(message);
+        alert.initOwner(App.currentStage);
+        alert.showAndWait();
     }
 
 }

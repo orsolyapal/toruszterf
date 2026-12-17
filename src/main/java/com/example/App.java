@@ -14,10 +14,12 @@ import java.io.IOException;
 public class App extends Application {
 
     private static Scene scene;
+    protected static Stage currentStage;
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("toruszScene"), 640, 480);
+        currentStage = stage;
+        scene = new Scene(loadFXML("toruszScene"), 640, 400);
         stage.setScene(scene);
         stage.show();
     }
